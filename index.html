@@ -140,6 +140,40 @@ body:not(.allmode) #all{display:none}
 .tabs button .ck{color:var(--ok);margin-inline-start:4px}
 .tabs button[aria-pressed="true"] .ck{color:inherit}
 .gtabs button .best{font-weight:400;opacity:.75;margin-inline-start:4px}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--tab);border-radius:12px;padding:4px}
+.modes button{font:inherit;font-weight:700;font-size:1rem;border:0;border-radius:9px;padding:10px;background:transparent;color:var(--fg);cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.modes button:focus-visible,.tsub button:focus-visible,.chips button:focus-visible,.learnbtn:focus-visible{outline:2px solid var(--noun);outline-offset:2px}
+.tview{display:flex;flex-direction:column;gap:14px}
+[hidden]{display:none!important}
+.thead h2{margin:0;font-size:1.25rem;text-wrap:balance}
+.tsubline{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.tsub{display:flex;flex-wrap:wrap;gap:6px}
+.tsub button{font:inherit;font-weight:600;border:1px solid var(--rule);border-radius:999px;padding:6px 14px;background:var(--paper);color:var(--fg);cursor:pointer}
+.tsub button[aria-pressed="true"]{background:var(--tabOn);color:var(--tabOnFg);border-color:var(--tabOn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-variant-numeric:tabular-nums;min-width:40px;height:36px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--fg);cursor:pointer;font-weight:600}
+.chips button.done{border-color:var(--ok);color:var(--ok)}
+.chips button[aria-current="true"]{background:var(--tabOn);color:var(--tabOnFg);border-color:var(--tabOn)}
+.kitab .text{gap:12px}
+.kitab .text>h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kitab .row{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.kitab .trl{margin:0;font-size:1.05rem;font-style:italic;text-wrap:pretty}
+.kitab h3{margin:4px 0 0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+.term{display:flex;flex-direction:column;align-items:center;border:1px solid var(--rule);border-radius:8px;padding:2px 12px 6px;min-width:0;background:var(--bg)}
+.term .a{font-family:var(--ar);font-size:1.7rem;line-height:1.7;direction:rtl}
+.term .d{font-size:.86rem;text-align:center}
+.term.v .a{color:var(--verb)}.term.n .a{color:var(--noun)}.term.h .a{color:var(--harf)}.term.e .a{color:var(--black)}
+.pts{margin:0;padding-inline-start:1.4em;display:flex;flex-direction:column;gap:8px;line-height:1.55;font-size:1.02rem;max-width:68ch}
+.pts li::marker{font-weight:700;color:var(--muted)}
+.arx{font-family:var(--ar);font-size:1.3em;line-height:1.2;unicode-bidi:isolate;direction:rtl;font-weight:700}
+.learnbtn{align-self:flex-start;font:inherit;font-weight:600;border:1.5px solid var(--ok);color:var(--ok);background:transparent;border-radius:999px;padding:8px 16px;cursor:pointer}
+.learnbtn[aria-pressed="true"]{background:var(--ok);color:var(--paper)}
+.qmeta{color:var(--muted);font-size:.9rem;text-align:center}
+.tview .opt{text-align:start}
+#tbody{display:flex;flex-direction:column;gap:16px}
 </style>
 </head>
 <body>
@@ -150,6 +184,27 @@ body:not(.allmode) #all{display:none}
     <h1>سُورَةُ النَّبَإِ · مِنْ ١ إِلَى ٤٠</h1>
     <p>Ein Bilderbuch: zuerst die Ayat, dann eine kleine Geschichte, am Ende Spiele zum Üben.</p>
   </header>
+  <div class="modes" role="group" aria-label="Bereich"><button type="button" id="modeBook" aria-pressed="true">Bilderbuch</button><button type="button" id="modeTafsir" aria-pressed="false">Tafsir</button></div>
+  <section id="tafsirView" class="tview" hidden>
+    <nav class="tabs" id="tchap" aria-label="Kapitel"></nav>
+    <div class="thead"><h2 id="tchapTitle"></h2><p id="tchapSub" class="tsubline"></p></div>
+    <div class="tsub"><button type="button" id="tLearn" aria-pressed="true">Lernen</button><button type="button" id="tAll" aria-pressed="false">Ganzes Kapitel</button><button type="button" id="tQuiz" aria-pressed="false">Quiz</button></div>
+    <div class="legend">
+      <span><i style="background:var(--verb)"></i>Verb · rot</span>
+      <span><i style="background:var(--noun)"></i>Nomen · blau</span>
+      <span><i style="background:var(--harf)"></i>Partikel · grün</span>
+      <span><i style="background:var(--black)"></i>Name, Versnummer · schwarz</span>
+    </div>
+    <div class="chips" id="tchips" aria-label="Ayat"></div>
+    <div id="tbody"></div>
+    <div class="nav" id="tnav">
+      <button type="button" id="tprev">‹ Vorige Aya</button>
+      <span class="count" id="tcount"></span>
+      <button type="button" id="tnext">Nächste Aya ›</button>
+    </div>
+    <p class="note">Zusammengefasst nach dem Tafsir-Unterricht von Ustadh Abdur-Rahman Hassan (Rahmaniyyah), „What Have You Prepared for Judgement Day?“. Nur die wichtigsten Punkte; Belege und weitere Ansichten stehen im Buch.</p>
+  </section>
+  <div id="bookView">
   <nav class="tabs" id="tabs" aria-label="Ayat-Blöcke"></nav>
   <div class="tools">
     <div class="legend">
@@ -173,7 +228,9 @@ body:not(.allmode) #all{display:none}
   <div class="dots" id="dots"></div>
   <div id="all"></div>
   <p class="note">Bei den Spielen zeigt „✓“ ein fehlerfreies Spiel, „2 F“ dein bestes Ergebnis mit 2 Fehlern. Wörter, die du oft falsch hast, kommen öfter dran. Wörter mit angehängtem وَ / فَ / بِ / لِ oder Pronomen sind nach ihrem Hauptwort eingefärbt. Pfeiltasten blättern um.</p>
+  </div>
 </div>
+<script src="tafsir-data.js"></script>
 <script>
 const AYAT={
 1:"عَمَّ=worüber=h|يَتَسَاءَلُونَ=befragen sie einander=v",
@@ -628,16 +685,16 @@ function gamesPage(bi){
 }
 
 // ---------- Fortschritt: lokal, nach Google-Login in Firestore users/{uid}/entries ----------
-const PROG={pos:null,blocks:{},words:{}};
+const PROG={pos:null,blocks:{},words:{},tafsir:{learned:{},quiz:{}}};
 const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let cloud=null;
-function loadLocalProg(){const p=LS.get("naba-prog",null);if(p){PROG.pos=p.pos||null;PROG.blocks=p.blocks||{};PROG.words=p.words||{};}}
+function loadLocalProg(){const p=LS.get("naba-prog",null);if(p){PROG.pos=p.pos||null;PROG.blocks=p.blocks||{};PROG.words=p.words||{};PROG.tafsir=Object.assign({learned:{},quiz:{}},p.tafsir||{});}}
 let saveT=null,dirty=new Set();
 function markDirty(k){dirty.add(k);clearTimeout(saveT);saveT=setTimeout(flush,800);}
 function flush(){
   LS.set("naba-prog",PROG);
   if(cloud){const ks=[...dirty];dirty.clear();ks.forEach(k=>{
-    const data=k==="pos"?{kind:"pos",pos:PROG.pos}:k==="words"?{kind:"words",words:PROG.words}:{kind:"block",block:+k.slice(6),...PROG.blocks[k.slice(6)]};
+    const data=k==="tafsir"?{kind:"tafsir",learned:PROG.tafsir.learned,quiz:PROG.tafsir.quiz}:k==="pos"?{kind:"pos",pos:PROG.pos}:k==="words"?{kind:"words",words:PROG.words}:{kind:"block",block:+k.slice(6),...PROG.blocks[k.slice(6)]};
     cloud.set(k,data).catch(()=>setSync("Speichern fehlgeschlagen, versuche es später"));});}
   else dirty.clear();
 }
@@ -667,16 +724,17 @@ async function initCloud(){
       cloud={set:(id,data)=>fs.setDoc(fs.doc(ref,id),JSON.parse(JSON.stringify(data)))};
       try{
         const snap=await fs.getDocs(ref);
-        if(snap.empty){dirty=new Set(["pos","words",...Object.keys(PROG.blocks).map(i=>"block-"+i)]);flush();}
+        if(snap.empty){dirty=new Set(["pos","words","tafsir",...Object.keys(PROG.blocks).map(i=>"block-"+i)]);flush();}
         else{snap.forEach(d=>{const v=d.data();
           if(v.kind==="pos")PROG.pos=v.pos;
           if(v.kind==="words")PROG.words=Object.assign({},PROG.words,v.words||{});
+          if(v.kind==="tafsir"){Object.assign(PROG.tafsir.learned,v.learned||{});Object.entries(v.quiz||{}).forEach(([n,x])=>{const o=PROG.tafsir.quiz[n];PROG.tafsir.quiz[n]=o?{best:Math.min(o.best,x.best),plays:Math.max(o.plays,x.plays)}:x;});}
           if(v.kind==="block"){const l=PROG.blocks[v.block]||{read:0,games:{}};const g=Object.assign({},l.games);
             Object.entries(v.games||{}).forEach(([n,x])=>{g[n]=g[n]?{best:Math.min(g[n].best,x.best),plays:Math.max(g[n].plays,x.plays)}:x;});
             PROG.blocks[v.block]={read:Math.max(l.read||0,v.read||0),games:g};}});
           LS.set("naba-prog",PROG);
           if(PROG.pos&&BLOCKS[PROG.pos[0]]){cur=PROG.pos[0];page=Math.min(PROG.pos[1]|0,BLOCKS[cur].story.length+1);}
-          render();}
+          render();if(typeof renderTafsir==="function")renderTafsir();}
         setSync("● Gespeichert in deinem Google-Konto");
       }catch(e){setSync("Cloud nicht erreichbar, gespeichert auf diesem Gerät");}
     });
@@ -709,14 +767,99 @@ function go(d){
   render();
 }
 prev.addEventListener("click",()=>go(-1));next.addEventListener("click",()=>go(1));
-document.addEventListener("keydown",e=>{if(document.body.classList.contains("allmode")||e.target.closest&&e.target.closest(".games"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);});
+document.addEventListener("keydown",e=>{if(document.getElementById("bookView").hidden||document.body.classList.contains("allmode")||e.target.closest&&e.target.closest(".games"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);});
 const tg=document.getElementById("toggle");
 tg.addEventListener("click",()=>{const on=document.body.classList.toggle("hide-de");tg.setAttribute("aria-pressed",on?"true":"false");tg.textContent=on?"Deutsch zeigen":"Deutsch verbergen";});
 const ab=document.getElementById("allbtn");
 ab.addEventListener("click",()=>{const on=document.body.classList.toggle("allmode");ab.setAttribute("aria-pressed",on?"true":"false");ab.textContent=on?"Seite für Seite":"Alle Seiten zeigen";});
-try{const s=JSON.parse(localStorage.getItem("naba-book"));if(Array.isArray(s)&&BLOCKS[s[0]]){cur=s[0];page=Math.min(s[1]|0,BLOCKS[cur].story.length+1);}}catch(e){}
+loadLocalProg();if(PROG.pos&&BLOCKS[PROG.pos[0]]){cur=PROG.pos[0];page=Math.min(PROG.pos[1]|0,BLOCKS[cur].story.length+1);}
 render();
 initCloud();
+// ---------- Tafsir ----------
+const tState={ch:0,ayah:1,view:"learn"};
+const tq=id=>document.getElementById(id);
+function arWrap(txt){
+  const frag=document.createDocumentFragment();
+  txt.split(/([\u0600-\u06FF\uFDF2\uFDFA][\u0600-\u06FF\u064B-\u065F\u0670\uFDF2\uFDFA ]*[\u0600-\u06FF\u064B-\u065F\u0670\uFDF2\uFDFA])/).forEach((part,i)=>{
+    if(i%2){const sp=document.createElement("span");sp.className="arx";sp.textContent=part;frag.appendChild(sp);}else if(part)frag.appendChild(document.createTextNode(part));});
+  return frag;
+}
+const chOf=n=>TAFSIR_CHAPTERS.findIndex(c=>n>=c.from&&n<=c.to);
+function tafsirCard(n){
+  const T=TAFSIR[n],c=TAFSIR_CHAPTERS[chOf(n)],pg=el("article","page kitab"),t=el("div","text");
+  const h=el("h2");h.append(el("span","","Aya "+n),el("span","","Kapitel "+c.n));t.appendChild(h);
+  const r=row(AYAT[n]);r.appendChild(el("span","num","﴿"+ar(n)+"﴾"));t.appendChild(r);
+  t.appendChild(el("p","trl",T.tr));
+  t.appendChild(el("h3","","Merkwörter"));
+  const terms=el("div","terms");T.t.forEach(([a,d,ty])=>{const x=el("div","term "+ty);x.append(el("span","a",a),el("span","d",d));terms.appendChild(x);});t.appendChild(terms);
+  t.appendChild(el("h3","","Das Wichtigste"));
+  const ol=el("ol","pts");T.p.forEach(pt=>{const li=el("li");li.appendChild(arWrap(pt));ol.appendChild(li);});t.appendChild(ol);
+  const done=!!PROG.tafsir.learned[n],b=el("button","learnbtn",done?"✓ Gelernt":"Als gelernt markieren");b.type="button";b.setAttribute("aria-pressed",done?"true":"false");
+  b.addEventListener("click",()=>{if(PROG.tafsir.learned[n])delete PROG.tafsir.learned[n];else PROG.tafsir.learned[n]=true;markDirty("tafsir");renderTafsir();});
+  t.appendChild(b);pg.appendChild(t);return pg;
+}
+function tafsirQuiz(area,ci){
+  const c=TAFSIR_CHAPTERS[ci];let queue=[];for(let n=c.from;n<=c.to;n++)queue.push(n);queue=shuf(queue);
+  const total=queue.length;let done=0,errors=0;
+  function next(){
+    if(!queue.length){const o=PROG.tafsir.quiz[c.n];PROG.tafsir.quiz[c.n]={best:o?Math.min(o.best,errors):errors,plays:(o?o.plays:0)+1};markDirty("tafsir");
+      area.innerHTML="";const box=el("div","endbox");box.append(el("div","big","Geschafft!"),el("div","",errors?errors+" Fehler, am Ende alles richtig.":"Ohne Fehler!"));
+      const b=el("button","","Nochmal");b.type="button";b.addEventListener("click",()=>tafsirQuiz(area,ci));box.appendChild(b);area.appendChild(box);paintTafsirTabs();return;}
+    area.innerHTML="";header(area,done,total,"Tafsir-Quiz · Kapitel "+c.n);
+    const n=queue.shift(),[q,right,...wrong]=TAFSIR[n].q,pr=el("div","prompt");
+    pr.append(el("div","qmeta","Aya "+n));const qd=el("div","de");qd.appendChild(arWrap(q));pr.appendChild(qd);area.appendChild(pr);
+    const opts=el("div","opts"),fb=el("div","feedback");
+    shuf([right,...wrong]).forEach(o=>{const b=el("button","opt");b.type="button";b.appendChild(arWrap(o));
+      b.addEventListener("click",()=>{if(opts.dataset.locked)return;opts.dataset.locked=1;const ok=o===right;
+        if(ok){b.classList.add("right");done++;fb.className="feedback ok";fb.textContent="Richtig!";}
+        else{b.classList.add("wrong");errors++;queue.push(n);fb.className="feedback no";fb.textContent="Richtig wäre: "+right;[...opts.children].forEach(x=>{if(x.textContent===right)x.classList.add("right");});}
+        setTimeout(next,ok?900:2200);});opts.appendChild(b);});
+    area.append(opts,fb);
+  }
+  next();
+}
+function paintTafsirTabs(){
+  [...tq("tchap").children].forEach((b,i)=>{const c=TAFSIR_CHAPTERS[i];let k=0;for(let n=c.from;n<=c.to;n++)if(PROG.tafsir.learned[n])k++;
+    b.setAttribute("aria-pressed",i===tState.ch?"true":"false");b.querySelector(".ck").textContent=k===c.to-c.from+1?"✓":(k?" "+k+"/"+(c.to-c.from+1):"");});
+}
+function renderTafsir(){
+  const c=TAFSIR_CHAPTERS[tState.ch];
+  if(tState.ayah<c.from||tState.ayah>c.to)tState.ayah=c.from;
+  paintTafsirTabs();
+  tq("tchapTitle").textContent="Kapitel "+c.n+": "+c.title;
+  const q=PROG.tafsir.quiz[c.n];let k=0;for(let n=c.from;n<=c.to;n++)if(PROG.tafsir.learned[n])k++;
+  tq("tchapSub").textContent="Ayat "+c.from+" bis "+c.to+" · "+k+" von "+(c.to-c.from+1)+" gelernt"+(q?" · Quiz bestes Ergebnis: "+(q.best?q.best+" Fehler":"fehlerfrei"):"");
+  ["tLearn","tAll","tQuiz"].forEach(id=>tq(id).setAttribute("aria-pressed",{tLearn:"learn",tAll:"all",tQuiz:"quiz"}[id]===tState.view?"true":"false"));
+  const chips=tq("tchips");chips.innerHTML="";chips.hidden=tState.view!=="learn";
+  for(let n=c.from;n<=c.to;n++){const b=el("button",PROG.tafsir.learned[n]?"done":"",String(n));b.type="button";if(n===tState.ayah)b.setAttribute("aria-current","true");
+    b.setAttribute("aria-label","Aya "+n+(PROG.tafsir.learned[n]?", gelernt":""));b.addEventListener("click",()=>{tState.ayah=n;renderTafsir();});chips.appendChild(b);}
+  const body=tq("tbody");body.innerHTML="";
+  if(tState.view==="learn")body.appendChild(tafsirCard(tState.ayah));
+  else if(tState.view==="all"){for(let n=c.from;n<=c.to;n++)body.appendChild(tafsirCard(n));}
+  else{const pg=el("article","page"),g=el("div","games"),area=el("div","garea");g.appendChild(area);pg.appendChild(g);body.appendChild(pg);tafsirQuiz(area,tState.ch);}
+  tq("tnav").hidden=tState.view!=="learn";
+  tq("tcount").textContent="Aya "+tState.ayah+" von 40";
+  tq("tprev").disabled=tState.ayah===1;tq("tnext").disabled=tState.ayah===40;
+  LS.set("naba-tafsir-pos",tState);
+}
+TAFSIR_CHAPTERS.forEach((c,i)=>{const b=el("button","","Kapitel "+c.n);b.type="button";b.title=c.title;b.appendChild(el("span","ck"));
+  b.addEventListener("click",()=>{tState.ch=i;tState.ayah=c.from;renderTafsir();});tq("tchap").appendChild(b);});
+const tmove=d=>{tState.ayah=Math.min(40,Math.max(1,tState.ayah+d));tState.ch=chOf(tState.ayah);renderTafsir();window.scrollTo({top:tq("tafsirView").offsetTop-8,behavior:"smooth"});};
+tq("tprev").addEventListener("click",()=>tmove(-1));tq("tnext").addEventListener("click",()=>tmove(1));
+tq("tLearn").addEventListener("click",()=>{tState.view="learn";renderTafsir();});
+tq("tAll").addEventListener("click",()=>{tState.view="all";renderTafsir();});
+tq("tQuiz").addEventListener("click",()=>{tState.view="quiz";renderTafsir();});
+function setMode(m){
+  const t=m==="tafsir";tq("tafsirView").hidden=!t;tq("bookView").hidden=!t?false:true;
+  tq("modeBook").setAttribute("aria-pressed",t?"false":"true");tq("modeTafsir").setAttribute("aria-pressed",t?"true":"false");
+  document.querySelector("header p").textContent=t?"Tafsir: zu jeder Aya die wichtigsten Punkte zum Abschreiben, dazu ein Quiz pro Kapitel.":"Ein Bilderbuch: zuerst die Ayat, dann eine kleine Geschichte, am Ende Spiele zum Üben.";
+  if(t)renderTafsir();LS.set("naba-mode",m);
+}
+tq("modeBook").addEventListener("click",()=>setMode("book"));tq("modeTafsir").addEventListener("click",()=>setMode("tafsir"));
+document.addEventListener("keydown",e=>{if(tq("tafsirView").hidden||tState.view!=="learn")return;if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")tmove(1);if(e.key==="ArrowLeft")tmove(-1);},true);
+(function(){const sp=LS.get("naba-tafsir-pos",null);if(sp&&TAFSIR_CHAPTERS[sp.ch]){tState.ch=sp.ch;tState.ayah=sp.ayah||1;tState.view=sp.view==="quiz"?"learn":(sp.view||"learn");}
+  setMode(LS.get("naba-mode","book")==="tafsir"?"tafsir":"book");})();
+
 // ---------- Darstellung (System / Hell / Dunkel) ----------
 (function(){
   const btn=document.getElementById("themeBtn"),root=document.documentElement,order=["system","light","dark"],label={system:"◐ System",light:"☀ Hell",dark:"☾ Dunkel"};

@@ -5,6 +5,7 @@ Surat an-Naba, Ayat 1–40, als Bilderbuch in sechs Blöcken:
 - **Ayat**: Wort für Wort mit Harakat, farbkodiert (rot Verb, blau Nomen, grün Partikel, schwarz Name und Versnummer), Deutsch darunter
 - **Geschichte**: ein Satz pro Seite mit Bild; alle Wörter der Ayat kommen darin vor (gelb hinterlegt)
 - **Spiele**: Bedeutung, Paare finden, Welche Farbe?, Lücke in der Aya
+- **Tafsir**: zu jeder Aya die farbkodierte Aya, Übersetzung, Merkwörter und die wichtigsten Punkte zum Abschreiben, nach den vier Kapiteln des Tafsir von Ustadh Abdur-Rahman Hassan (Rahmaniyyah); dazu ein Quiz pro Kapitel (Inhalt in `tafsir-data.js`)
 
 Fortschritt, Spielergebnisse und schwierige Wörter werden pro Nutzer in Firestore unter `users/{uid}/entries` gespeichert. Nur der angemeldete Nutzer kann seine Daten lesen (siehe `firestore.rules`). Ohne Anmeldung wird auf dem Gerät gespeichert.
 
